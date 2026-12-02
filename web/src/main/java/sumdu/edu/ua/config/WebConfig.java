@@ -9,6 +9,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        // Налаштування роздачі статичного файлу index.html з папки resources/public/
         registry.addResourceHandler("/**")
                 .addResourceLocations("classpath:/public/", "classpath:/static/", "/");
     }
