@@ -68,7 +68,7 @@
             <version>3.3.4</version>
         </dependency>
 
-        <!-- Вирівнювання версій Jackson для коректної роботи Flyway і Spring Boot -->
+        <!-- Вирівнювання версій Jackson для коректної роботи Flyway -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-core</artifactId>
@@ -90,6 +90,20 @@
             <artifactId>lombok</artifactId>
             <version>1.18.30</version>
             <scope>provided</scope>
+        </dependency>
+
+        <!-- Тестові залежності для Spring Boot та Spring Security -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <version>3.3.4</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <version>6.3.3</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
