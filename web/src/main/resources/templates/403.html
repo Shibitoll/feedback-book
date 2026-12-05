@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{title.forbidden}"></title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #f1f5f9 100%);
+            color: #1e293b;
+            padding: 20px;
+        }
+        .error-card {
+            max-width: 480px;
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #fecdd3;
+            border-top: 6px solid #e11d48;
+            border-radius: 16px;
+            box-shadow: 0 20px 35px -10px rgba(225, 29, 72, 0.15);
+            padding: 40px 32px;
+            text-align: center;
+        }
+        .error-code {
+            display: inline-block;
+            background: #fff1f2;
+            color: #e11d48;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        h1 {
+            margin: 0 0 12px;
+            color: #e11d48;
+            font-size: 2rem;
+        }
+        h2 {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+            color: #0f172a;
+        }
+        p {
+            color: #64748b;
+            margin: 0 0 26px;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #0f172a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #334155;
+        }
+    </style>
+</head>
+<body>
+<div class="error-card">
+    <div class="error-code">HTTP 403 FORBIDDEN</div>
+    <h1 th:text="#{title.forbidden}"></h1>
+    <h2 th:text="#{msg.forbidden}"></h2>
+    <p th:text="#{msg.forbiddenDetail}"></p>
+    <a th:href="@{/books}" th:text="#{label.backToBooks}" class="btn"></a>
+</div>
+</body>
+</html>

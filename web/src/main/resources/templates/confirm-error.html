@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{title.confirmError}"></title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            padding: 20px;
+        }
+        .status-card {
+            max-width: 440px;
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 5px solid #e11d48;
+            border-radius: 16px;
+            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.1);
+            padding: 36px 32px;
+            text-align: center;
+        }
+        .status-badge {
+            display: inline-block;
+            background: #fff1f2;
+            color: #e11d48;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        h1 {
+            margin: 0 0 12px;
+            color: #9f1239;
+            font-size: 1.55rem;
+        }
+        p {
+            color: #475569;
+            line-height: 1.6;
+            margin: 0 0 24px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #4f46e5;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #4338ca;
+        }
+    </style>
+</head>
+<body>
+<div class="status-card">
+    <div class="status-badge">ERROR</div>
+    <h1 th:text="#{title.confirmError}"></h1>
+    <p th:text="#{msg.confirmError}"></p>
+    <a th:href="@{/register}" th:text="#{label.registerAgain}" class="btn"></a>
+</div>
+</body>
+</html>

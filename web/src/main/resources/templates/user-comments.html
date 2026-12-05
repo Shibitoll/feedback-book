@@ -3,20 +3,29 @@
 <head th:replace="~{fragments/header :: header}"></head>
 <body>
 
-<h1>Коментарі користувача: <span th:text="${username}"></span></h1>
+<header th:replace="~{fragments/header :: navbar}"></header>
 
-<p th:if="${#lists.isEmpty(comments)}">Цей користувач ще не залишав коментарів.</p>
+<div class="container">
+    <div class="card">
+        <div class="page-header">
+            <h1>Коментарі користувача: <span style="color: var(--primary);" th:text="${username}"></span></h1>
+        </div>
 
-<ul th:if="${!#lists.isEmpty(comments)}">
-    <li th:each="c : ${comments}">
-        <p><strong th:text="${#temporals.format(c.createdAt, 'yyyy-MM-dd HH:mm')}"></strong></p>
-        <p th:text="${c.text}"></p>
-        <p>Книга: <a th:href="@{'/books/' + ${c.book.id}}" th:text="'Book #' + ${c.book.id}"></a></p>
-        <hr>
-    </li>
-</ul>
+        <p th:if="${#lists.isEmpty(comments)}" class="empty-state">Цей користувач ще не залишав коментарів.</p>
 
-<p><a th:href="@{/books}">← Назад до каталогу</a></p>
+        <ul th:if="${!#lists.isEmpty(comments)}" class="comment-list">
+            <li th:each="c : ${comments}" class="comment-item" style="flex-direction: column;">
+                <div class="comment-date" th:text="${#temporals.format(c.createdAt, 'yyyy-MM-dd HH:mm')}"></div>
+                <div style="font-size: 1rem;" th:text="${c.text}"></div>
+                <div style="font-size: 0.88rem; color: var(--text-muted);">
+                    Книга: <a th:href="@{'/books/' + ${c.book.id}}" th:text="'Book #' + ${c.book.id}" class="back-link" style="margin-top: 0;"></a>
+                </div>
+            </li>
+        </ul>
+
+        <a th:href="@{/books}" class="back-link" style="margin-top: 20px;">← Назад до каталогу</a>
+    </div>
+</div>
 
 </body>
 </html>

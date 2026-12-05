@@ -1,32 +1,41 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-
 <head th:replace="~{fragments/header :: header}"></head>
-
 <body>
 
-<h1 th:text="#{form.add}">Додати книгу</h1>
+<header th:replace="~{fragments/header :: navbar}"></header>
 
-<form th:action="@{/books}" th:object="${bookForm}" method="post">
+<div class="container-narrow">
+    <div class="card">
+        <div class="page-header">
+            <h1 th:text="#{form.add}">Додати книгу</h1>
+        </div>
 
-    <label>
-        <span th:text="#{label.title}">Title</span>:
-        <input th:field="*{title}">
-    </label><br>
+        <form th:action="@{/books}" th:object="${bookForm}" method="post">
+            <div class="form-group">
+                <label class="form-label" th:text="#{label.title}">Title</label>
+                <input class="form-control" th:field="*{title}" required>
+            </div>
 
-    <label>
-        <span th:text="#{label.author}">Author</span>:
-        <input th:field="*{author}">
-    </label><br>
+            <div class="form-group">
+                <label class="form-label" th:text="#{label.author}">Author</label>
+                <input class="form-control" th:field="*{author}" required>
+            </div>
 
-    <label>
-        <span th:text="#{label.year}">Year</span>:
-        <input type="number" th:field="*{pubYear}">
-    </label><br>
+            <div class="form-group">
+                <label class="form-label" th:text="#{label.year}">Year</label>
+                <input class="form-control" type="number" th:field="*{pubYear}" required>
+            </div>
 
-    <button type="submit" th:text="#{form.add}">Додати</button>
-
-</form>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 22px;">
+                <a th:href="@{/books}" class="back-link" style="margin-top: 0;">
+                    ← <span th:text="#{label.backToBooks}">Назад до каталогу</span>
+                </a>
+                <button type="submit" class="btn btn-primary" th:text="#{form.add}">Додати</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 </body>
 </html>

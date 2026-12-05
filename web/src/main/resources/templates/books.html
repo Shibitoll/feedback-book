@@ -1,28 +1,51 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/header :: header}"></head>
-
 <body>
 
-<h1 th:text="#{title.books}">Каталог книг</h1>
+<header th:replace="~{fragments/header :: navbar}"></header>
 
-<p th:if="${#lists.isEmpty(books)}"
-   th:text="#{label.noBooks}">Немає книг.</p>
+<div class="container">
+    <div class="card">
+        <div class="page-header">
+            <h1 th:text="#{title.books}"></h1>
 
-<ul th:unless="${#lists.isEmpty(books)}">
-    <li th:each="book : ${books}">
-        <a th:href="@{/comments(bookId=${book.id})}">
-            <span th:text="${book.title}"></span> —
-            <span th:text="${book.author}"></span>
-            (<span th:text="${book.pubYear}"></span>)
-        </a>
-    </li>
-</ul>
+            <!-- Кнопка додавання нової книги (тільки ADMIN) -->
+            <div sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/books/add}" th:text="#{form.add}" class="btn btn-primary"></a>
+            </div>
+        </div>
 
-<p>
-    <a th:href="@{/books/add}" th:text="#{form.add}">Додати книгу</a>
-</p>
+        <p th:if="${#lists.isEmpty(books)}" th:text="#{label.noBooks}" class="empty-state"></p>
+
+        <div th:if="${!#lists.isEmpty(books)}" class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th th:text="#{label.id}"></th>
+                        <th th:text="#{label.title}"></th>
+                        <th th:text="#{label.author}"></th>
+                        <th th:text="#{label.year}"></th>
+                        <th th:text="#{label.actions}"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="book : ${books}">
+                        <td><strong th:text="${book.id}">1</strong></td>
+                        <td th:text="${book.title}" style="font-weight: 600;">Title</td>
+                        <td th:text="${book.author}">Author</td>
+                        <td th:text="${book.year}">2000</td>
+                        <td>
+                            <a th:href="@{/comments(bookId=${book.id})}"
+                               th:text="#{label.viewComments}"
+                               class="btn btn-outline"></a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>
