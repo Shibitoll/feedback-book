@@ -1,0 +1,79 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, complex-lab ]
+  pull_request:
+    branches: [ main, complex-lab ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: mpf_labs
+          POSTGRES_USER: mpf_user
+          POSTGRES_PASSWORD: mpf_pass
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U mpf_user -d mpf_labs"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/mpf_labs
+      SPRING_DATASOURCE_USERNAME: mpf_user
+      SPRING_DATASOURCE_PASSWORD: mpf_pass
+      APP_MAIL_ADMIN: admin@example.com
+      APP_BASE_URL: http://localhost:8080
+      RESEND_API_KEY: ""
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Run tests and build JAR
+        run: mvn clean verify -B
+
+      - name: Upload web JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-jar
+          path: |
+            web/target/web-*.jar
+            !web/target/web-*.jar.original
+
+  docker-build-and-deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t feedback-book:ci .
+
+      - name: Trigger Render Deploy Hook (optional)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/complex-lab'
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$DEPLOY_HOOK" ]; then
+            curl -fsSL -X POST "$DEPLOY_HOOK"
+          else
+            echo "RENDER_DEPLOY_HOOK_URL is not set; skipping manual hook (Render Auto-Deploy handles deployment)."
+          fi

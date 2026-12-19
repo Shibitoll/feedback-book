@@ -25,6 +25,7 @@
                 <form th:action="@{/comments/delete}" method="post" style="margin: 0;" sec:authorize="hasRole('ADMIN')">
                     <input type="hidden" name="bookId" th:value="${book.id}">
                     <input type="hidden" name="commentId" th:value="${comment.id}">
+                    <input type="hidden" name="createdAt" th:value="${#temporals.format(comment.createdAt, 'yyyy-MM-dd''T''HH:mm:ss')} + 'Z'">
                     <button type="submit" class="btn-danger-sm" th:text="#{label.delete}">Видалити</button>
                 </form>
             </li>
@@ -38,7 +39,7 @@
 
             <div class="form-group">
                 <label class="form-label" th:text="#{label.author}">Автор</label>
-                <input class="form-control" type="text" name="author" required>
+                <input class="form-control" type="text" name="author" th:value="${#authentication.name}" readonly>
             </div>
 
             <div class="form-group">

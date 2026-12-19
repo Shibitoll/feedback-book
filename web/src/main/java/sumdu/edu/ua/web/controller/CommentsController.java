@@ -9,7 +9,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import sumdu.edu.ua.core.port.CatalogRepositoryPort;
 import sumdu.edu.ua.core.service.CommentService;
+import sumdu.edu.ua.core.service.UserService;
 
+import java.security.Principal;
 import java.time.Instant;
 
 @Controller
@@ -18,29 +20,37 @@ public class CommentsController {
 
     private final CommentService commentService;
     private final CatalogRepositoryPort catalogRepositoryPort;
+    private final UserService userService;
 
-    public CommentsController(CommentService commentService, CatalogRepositoryPort catalogRepositoryPort) {
+    public CommentsController(
+            CommentService commentService,
+            CatalogRepositoryPort catalogRepositoryPort,
+            UserService userService) {
         this.commentService = commentService;
         this.catalogRepositoryPort = catalogRepositoryPort;
+        this.userService = userService;
     }
 
     @GetMapping
     public String getComments(@RequestParam("bookId") long bookId, Model model) {
         model.addAttribute("comments", commentService.getCommentsByBookId(bookId));
         model.addAttribute("bookId", bookId);
-        
-        // Знаходимо книгу та передаємо її в модель для шаблону Thymeleaf
+
         catalogRepositoryPort.findById(bookId).ifPresent(book -> model.addAttribute("book", book));
-        
+
         return "book-comments";
     }
 
     @PostMapping
     public String addComment(
             @RequestParam("bookId") long bookId,
-            @RequestParam("userId") long userId,
-            @RequestParam("content") String content) {
-        commentService.addComment(bookId, userId, content);
+            @RequestParam("text") String text,
+            Principal principal) {
+        if (principal == null) {
+            return "redirect:/login";
+        }
+        long userId = userService.findByEmailOrThrow(principal.getName()).getId();
+        commentService.addComment(bookId, userId, text);
         return "redirect:/comments?bookId=" + bookId;
     }
 

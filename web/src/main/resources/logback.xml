@@ -5,8 +5,9 @@
         </encoder>
     </appender>
 
-    <!-- Вмикаємо виведення всіх логів проєкту від рівня INFO і вище -->
     <logger name="sumdu.edu.ua" level="INFO"/>
+    <logger name="org.hibernate.SQL" level="WARN"/>
+    <logger name="org.hibernate.orm.jdbc.bind" level="WARN"/>
 
     <root level="INFO">
         <appender-ref ref="STDOUT"/>
